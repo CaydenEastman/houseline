@@ -1,8 +1,8 @@
 /* Houseline service worker: works offline, always prefers fresh files when online. */
-const VERSION = "v26";
+const VERSION = "v27";
 const CACHE = "moth-" + VERSION;
 const SHELL = [
-  "./", "index.html", "privacy.html", "styles.css", "styles-views.css", "manifest.webmanifest",
+  "./", "index.html", "privacy.html", "terms.html", "styles.css", "styles-views.css", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
   "src/main.js", "src/ui.js", "src/sync.js", "src/storage.js", "src/logic.js", "src/dom.js",
   "src/templates.js", "src/wizard.js", "src/calendar.js", "src/ics.js", "src/quickadd.js",

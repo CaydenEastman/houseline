@@ -1019,7 +1019,7 @@ export async function mount(doc, { store, state: initial, persistent = true, loa
       area.focus();
     };
 
-    const csvBox = h("textarea", { id: "s-csv", rows: "3", placeholder: "Paste CSV text, or choose a file" });
+    const csvBox = h("textarea", { id: "s-csv", rows: "3", "aria-label": "CSV text to import", placeholder: "Paste CSV text, or choose a file" });
     const csvOut = h("div", { class: "settings-out", role: "status" });
     const csvFile = h("input", { type: "file", id: "s-csv-file", accept: ".csv,text/csv,text/plain", hidden: true });
     function doCSV(text) {
@@ -1137,6 +1137,10 @@ export async function mount(doc, { store, state: initial, persistent = true, loa
         out,
         h("div", { class: "field" }, h("label", { for: "s-paste", text: "Or paste backup text" }), paste, importErr,
           h("button", { type: "button", class: "btn", text: "Import pasted text", onclick: () => { if (!paste.value.trim()) { toast("Paste some backup text first.", { error: true }); paste.focus(); return; } doImport(paste.value, "pasted text"); } }))),
+      h("section", { class: "set-sec" },
+        h("h3", { text: "About" }),
+        h("p", { class: "hint", text: `Houseline ${APP_VERSION}. Reminders and checklists here are general guidance, not professional advice. For anything involving safety, structure, electrical, gas, health or your vehicle's warranty, follow your manufacturer's instructions and call a qualified professional.` }),
+        h("p", { class: "hint" }, h("a", { href: "privacy.html", target: "_blank", rel: "noopener", text: "Privacy" }), " · ", h("a", { href: "terms.html", target: "_blank", rel: "noopener", text: "Terms of use" }))),
       h("div", { class: "dialog-actions" }, h("button", { type: "button", class: "btn primary solid", text: "Close", onclick: () => closeDialog(els.settings) })),
     ], { trigger, focus: "#settings-dialog-title" });
   }
@@ -1332,6 +1336,7 @@ export async function mount(doc, { store, state: initial, persistent = true, loa
       setKids(wrap, 
         invited ? h("p", { class: "invited-note", id: "s-invited", text: "You were invited to share a household. Sign in first, then you'll be asked to join. Use the same phone and browser you're on now." }) : null,
         h("p", { class: "hint", text: "Sign in to keep your data safe in the cloud and use it on more than one phone. Your tasks on this phone are kept and merged in." }),
+        h("p", { class: "hint" }, "By signing in you agree to the ", h("a", { href: "terms.html", target: "_blank", rel: "noopener", text: "Terms of use" }), " and ", h("a", { href: "privacy.html", target: "_blank", rel: "noopener", text: "Privacy notice" }), "."),
         h("div", { class: "field" }, h("label", { for: "s-email", text: "Email" }), email),
         h("div", { class: "row-panel-actions wrap-actions" }, mail, google), note);
     };
@@ -1588,7 +1593,8 @@ export async function mount(doc, { store, state: initial, persistent = true, loa
       accountPanel(),
       h("div", { class: "dialog-actions" },
         h("button", { type: "button", class: "btn", id: "welcome-skip", text: "Continue without an account", onclick: skip })),
-      h("p", { class: "hint", text: "Without an account everything stays on this phone. You can sign in later from More, then Account." })));
+      h("p", { class: "hint", text: "Without an account everything stays on this phone. You can sign in later from More, then Account." }),
+      h("p", { class: "hint" }, "Using Houseline means you accept the ", h("a", { href: "terms.html", target: "_blank", rel: "noopener", text: "Terms of use" }), " and ", h("a", { href: "privacy.html", target: "_blank", rel: "noopener", text: "Privacy notice" }), ".")));
   }
 
   function render() {
