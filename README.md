@@ -76,8 +76,8 @@ Runs against a small stub DOM (`tests/stubdom.mjs`), so there is no browser depe
 - `src/views/`: Today, Calendar, Home/You hubs, Inventory, Vehicles, Vendors, Emergency, History, Insights.
 - `src/supabase.js`, `src/auth.js`, `config.js`, `supabase/`: the cloud backend (fetch only, no SDK), sign-in session handling, and the SQL for tables, security rules and the photo bucket.
 - `tests/`: the test suite, including a fake Supabase server (`tests/fakesupa.mjs`) that enforces the same household-isolation rules.
-- `SPEC.md`, `SPEC_V2.md`, `SPEC_CALENDAR.md`: the contracts the modules were built against.
-- `TODO.md`: what is left to make this a full product.
+- `docs/SPEC.md`, `docs/SPEC_V2.md`, `docs/SPEC_CALENDAR.md`: the contracts the modules were built against.
+- `docs/TODO.md`: what is left to make this a full product.
 
 ## Known limits
 
